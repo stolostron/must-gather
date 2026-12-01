@@ -3,8 +3,28 @@
   "dockerfile": {
     "fileMatch": ["build/Dockerfile.rhtap"]
   },
-  "schedule": ["* 0-7 * * 1"],
+  "schedule": ["* * 1-7,15-21,29-31 * 0"],
   "timezone": "America/New_York",
+  "commitMessageSuffix": "({{{baseBranch}}})",
+  "osvVulnerabilityAlerts": true,
+  "updateNotScheduled": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": ["* * * * 0"],
+    "minimumReleaseAge": "3 days",
+    "groupName": "{{manager}} security updates",
+    "groupSlug": "{{manager}}-security",
+    "labels": ["security", "acknowledge-security-fixes-only"],
+    "commitMessageSuffix": "[SECURITY] ({{{baseBranch}}})"
+  },
+  "lockFileMaintenance": {
+    "schedule": ["* * 1-7,15-21,29-31 * 0"]
+  },
+  "rpm-lockfile": {
+    "lockFileMaintenance": {
+      "schedule": ["* * 1-7,15-21,29-31 * 0"]
+    }
+  },
   "packageRules": [
     {
       "matchManagers": ["git-submodules"],
