@@ -54,6 +54,25 @@ gather_acm_spoke() {
 
   # Submariner logs
   run_inspect ns/submariner-operator
+
+  if ! oc get namespace "openshift-dr-system" &>/dev/null; then
+    log "Skipping spoke DR collection because namespace openshift-dr-system was not found"
+  else
+    # Disaster Recovery CRs
+    run_inspect drclusterconfigs.ramendr.openshift.io
+    run_inspect maintenancemodes.ramendr.openshift.io
+    run_inspect protectedvolumereplicationgrouplists.ramendr.openshift.io
+    run_inspect recipes.ramendr.openshift.io --all-namespaces
+    run_inspect replicationgroupdestinations.ramendr.openshift.io --all-namespaces
+    run_inspect replicationgroupsources.ramendr.openshift.io --all-namespaces
+    run_inspect volumereplicationgroups.ramendr.openshift.io --all-namespaces
+
+    # Disaster Recovery Controller logs
+    run_inspect ns/openshift-dr-system
+
+    # Storage providers
+    run_inspect ns/powerstore
+  fi
 }
 
 gather_observability() {
