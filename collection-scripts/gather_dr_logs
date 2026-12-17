@@ -11,8 +11,9 @@ log "Starting Disaster Recovery (DR) must-gather"
 if ! detect_kind drclusters.ramendr.openshift.io; then
   log "Skipping DR logs collection because there's no DRCluster resources configured."
 else
+  log "DRCluster detected, collecting DR Hub resources"
+
   run_inspect drclusters.ramendr.openshift.io
-  run_inspect drclusterconfigs.ramendr.openshift.io
   run_inspect drplacementcontrols.ramendr.openshift.io --all-namespaces
   run_inspect drpolicies.ramendr.openshift.io
   run_inspect mirrorpeers.multicluster.odf.openshift.io
